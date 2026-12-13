@@ -1,0 +1,29 @@
+[
+  {
+    "src": "assets/images/corned_joint_show.png",
+    "title": "Connected servo-joint prototype at a corner angle",
+    "category": "01 / HARDWARE",
+    "alt": "Connected wheeled snake robot segments on a tabletop"
+  }, 
+
+  {
+    "src": "assets/images/four_cart_wave_clearance_preview.png",
+    "title": "Early graphing / simulation of four connected carts on a wave surface",
+    "category": "03 / EARLY PLANNING",
+    "alt": ""
+  },
+
+  {
+    "src": "assets/images/early_ensambling.png",
+    "title": "Milestone 1 ensambling of the wheeled snake robot prototype (prior to design changes)",
+    "category": "01 / HARDWARE",
+    "alt": ""
+  }, 
+  
+  {
+    "src": "assets/images/team_pic_es155.png",
+    "title": "Team photo of our ES155 group!",
+    "category": "",
+    "alt": ""
+  }
+]
