@@ -12,3 +12,132 @@
 /* Research and reproducibility additions */
 .research-note{display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;background:#e4ece2;border-left:3px solid #407d72;padding:30px 34px;margin:18px 0 32px}.research-note h3{font:600 clamp(23px,2.4vw,31px) var(--display);line-height:1.2;letter-spacing:-.04em;margin:10px 0}.research-note p:not(.kicker){font-size:13px;line-height:1.8;color:#465f5b}.analysis-panel{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:32px 0 25px}.analysis-panel>div{background:#173034;padding:28px;border:1px solid #35534e}.analysis-panel h3,.sweep-figure h3{font:600 25px var(--display);letter-spacing:-.05em;margin:7px 0 13px}.analysis-panel p:not(.kicker),.sweep-figure p:not(.kicker){color:#b4ceca;font-size:13px;line-height:1.75}.inline-equation{padding:15px;border:1px solid #527169;font-size:16px!important;color:#e7f3d9!important}.table-scroll{overflow-x:auto}.engineering-table{width:100%;border-collapse:collapse;min-width:390px;font-size:12px}.engineering-table th,.engineering-table td{padding:10px 8px;border-bottom:1px solid #42625c;text-align:left}.engineering-table th{color:#bce3b4;font-weight:600}.engineering-table td{color:#dfebe5}.analysis-panel .table-note{font-size:11px!important}.sweep-figure{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;margin-bottom:40px}.sweep-figure img{width:100%;background:#edf0e7;border-radius:5px}.source-download{display:block;padding:9px 0;color:#bcecae;text-decoration:underline;text-underline-offset:4px;font-size:13px}.gallery-note{font-size:12px;color:#62746e;margin-top:12px}.media-embed{isolation:isolate}.media-embed video{width:100%;height:100%;max-height:100%;object-fit:contain;transform-origin:center center;will-change:transform}.media-embed.portrait{aspect-ratio:9/16;max-height:620px;max-width:430px;margin-inline:auto;width:100%}.media-embed.landscape{aspect-ratio:16/9}.media-embed:fullscreen{max-width:none;max-height:none;width:100vw;height:100vh;aspect-ratio:auto}.video-framing{margin-top:20px;padding:18px;border:1px solid #c8d6c9;border-radius:6px;display:flex;flex-direction:column;gap:8px}.video-framing[hidden]{display:none}.video-framing label{font-size:12px;color:#264f4a;display:flex;justify-content:space-between}.video-framing input{width:100%;accent-color:#377865}.video-framing button{margin-top:5px;align-self:start;padding:8px 14px;background:#e2ece4;border:1px solid #9cb9a6;border-radius:4px;color:#19463c;font-size:12px}.video-framing small{font-size:11px;color:#586c65;line-height:1.6}
 @media(max-width:800px){.research-note,.analysis-panel,.sweep-figure{grid-template-columns:1fr}}@media(max-width:540px){.research-note,.analysis-panel>div{padding:20px}.engineering-table{min-width:370px}}
+
+
+/* Homepage physical hardware video */
+
+.hero-video-card {
+  overflow: hidden;
+}
+
+.hero-video-window {
+  width: 100%;
+  height: 390px;
+  overflow: hidden;
+  background: #071518;
+  position: relative;
+}
+
+.hero-video-window video {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  /* Fill the card while keeping the robot visible */
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+@media (max-width: 800px) {
+  .hero-video-window {
+    height: 320px;
+  }
+}
+
+@media (max-width: 540px) {
+  .hero-video-window {
+    height: 250px;
+  }
+}
+
+
+/* Gait playground with animated visualization */
+
+.lab-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.lab-info {
+  grid-column: 1 / -1;
+}
+
+.lab-controls {
+  grid-column: 1;
+}
+
+.lab-visual {
+  grid-column: 2;
+  background: #10272b;
+  border: 1px solid #35565a;
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.lab-visual-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #b9e99f;
+}
+
+.lab-visual #hero-snake {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 220px;
+}
+
+.lab-visual-caption {
+  padding: 0 15px 15px;
+  color: #a8c2bc;
+  font-size: 11px;
+}
+
+@media (max-width: 800px) {
+  .lab-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .lab-info,
+  .lab-controls,
+  .lab-visual {
+    grid-column: 1;
+  }
+}
+
+
+/* Webots simulation video */
+
+.sim-slot {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 300px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.sim-slot video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #10272b;
+}
+
+.sim-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  height: 100%;
+  text-align: center;
+}

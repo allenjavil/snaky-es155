@@ -34,22 +34,22 @@
         <div class="hero-copy">
           <p class="eyebrow">PLANAR SNAKE ROBOT / CONTROLLED LOCOMOTION</p>
           <h1 id="hero-title">Meet <em>Snaky.</em><span class="h1-tail">A study of articulated locomotion and feedback.</span></h1>
-          <p class="hero-description">Snaky investigates how coordinated joint motion, directional ground contact, and feedback control produce and regulate the motion of a planar articulated robot. Our work combines physical prototyping, Webots dynamics, and control-system analysis.</p>
+          <p class="hero-description">Snaky is a modular, 3D-printed snake robot developed to study how coordinated joint motion and directional wheel friction produce locomotion. We built and tested the physical mechanism and developed a Webots model to investigate steering dynamics and feedback control.</p>
           <div class="hero-actions"><a class="button primary" href="#idea">The research question <span aria-hidden="true">↘</span></a><a class="button outline" href="#explore">Explore the CAD <span aria-hidden="true">↗</span></a></div>
           <div class="hero-stats" aria-label="Project at a glance"><div><strong>100 <span>mm</span></strong><small>Nominal joint pitch</small></div><div><strong>0.5 <span>Hz</span></strong><small>Nominal wave frequency</small></div><div><strong>5</strong><small>Joints in simulation</small></div></div>
         </div>
-        <div class="hero-visual">
-          <div class="visual-head"><span>LIVE ILLUSTRATION</span><span class="visual-controls">SERPENOID / 01</span></div>
-          <svg id="hero-snake" viewBox="0 0 600 390" role="img" aria-label="Animated schematic of a snake robot bending in a traveling wave">
-            <defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#48676c" opacity=".42"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="9"/></filter></defs>
-            <rect width="600" height="390" fill="url(#dots)" />
-            <path id="wave-trail" fill="none" stroke="#4a8c87" stroke-width="2" opacity=".25" stroke-dasharray="5 7"/>
-            <path id="snake-glow" fill="none" stroke="#a8e3a0" stroke-width="25" stroke-linecap="round" opacity=".22" filter="url(#glow)"/>
-            <path id="snake-body" fill="none" stroke="#b9e9a2" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
-            <g id="snake-joints"></g>
-            <text x="26" y="356" class="wave-axis">x / direction of travel →</text>
-          </svg>
-          <div class="visual-footer"><span><span class="pulse-dot"></span> KINEMATIC SKETCH</span><span>NOT A PHYSICS SIMULATION</span></div>
+        
+        <div class="hero-visual hero-video-card">
+          <div class="visual-head"><span>PHYSICAL PROTOTYPE / HARDWARE DEMO</span><span class="visual-controls">ES155 · 2026</span></div>
+          <div class="hero-video-window">
+            <video id="hero-hardware-video" autoplay muted loop playsinline controls preload="metadata"
+                   poster="assets/images/hardware-prototype.webp"
+                   aria-label="Physical Snaky robot moving during a hardware demonstration">
+              <source src="assets/media/final-demo.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+          <div class="visual-footer"><span><span class="pulse-dot"></span> ACTUAL HARDWARE</span><span>3D-PRINTED ARTICULATED ROBOT</span></div>
         </div>
       </div>
       <div class="scroll-cue"><span>01 / MOTIVATION</span><span class="scroll-line"></span><span>SCROLL TO EXPLORE</span></div>
@@ -67,6 +67,19 @@
         <div class="lab-panel">
           <div class="lab-info"><p class="kicker">TRY IT / GAIT PLAYGROUND</p><h3>Explore the gait equation.</h3><p>Adjust the gait parameters and watch how the joint geometry changes. This is a geometric illustration of the command equation, not a Webots run or measured robot motion.</p><div class="equation">φ<sub>i</sub>(t) = A sin(2πft − iδ) + φ<sub>0</sub></div></div>
           <div class="lab-controls"><label for="amp">Amplitude <output id="amp-value">30°</output></label><input id="amp" type="range" min="5" max="45" value="30" step="1"/><label for="freq">Frequency <output id="freq-value">0.5 Hz</output></label><input id="freq" type="range" min="0.1" max="1.2" step="0.1" value="0.5"/><label for="offset">Steering offset <output id="offset-value">0°</output></label><input id="offset" type="range" min="-10" max="10" step="1" value="0"/><button class="reset-button" id="reset-gait">Reset parameters <span aria-hidden="true">↺</span></button></div>
+          <div class="lab-visual">
+            <div class="lab-visual-title"><span>JOINT MOTION</span><span>INTERACTIVE KINEMATICS</span></div>
+          <svg id="hero-snake" viewBox="0 0 600 390" role="img" aria-label="Animated schematic of a snake robot bending in a traveling wave">
+            <defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#48676c" opacity=".42"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="9"/></filter></defs>
+            <rect width="600" height="390" fill="url(#dots)" />
+            <path id="wave-trail" fill="none" stroke="#4a8c87" stroke-width="2" opacity=".25" stroke-dasharray="5 7"/>
+            <path id="snake-glow" fill="none" stroke="#a8e3a0" stroke-width="25" stroke-linecap="round" opacity=".22" filter="url(#glow)"/>
+            <path id="snake-body" fill="none" stroke="#b9e9a2" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+            <g id="snake-joints"></g>
+            <text x="26" y="356" class="wave-axis">x / direction of travel →</text>
+          </svg>
+            <p class="lab-visual-caption">A geometric visualization of the commanded gait, not a measured hardware trajectory or a Webots dynamics simulation.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -108,7 +121,25 @@
         <div class="section-heading"><p class="kicker">05 / BUILD LOG</p><h2>Engineering record:<br><em>hardware and simulation.</em></h2><p>Physical builds, early fit tests, design revisions, and the Webots environment informed each other. Add the final demonstrations here as they become available.</p></div>
         <div class="gallery" id="gallery" data-manifest="assets/gallery.json"><figure class="gallery-item gallery-large"><img src="assets/images/hardware-prototype.webp" alt="Physical test of assembled wheeled servo frame and blue printed yoke" loading="lazy"/><figcaption><span>01 / HARDWARE</span><strong>Testing the joint and wheel clearance</strong></figcaption></figure><figure class="gallery-item"><img src="assets/images/webots-dev.webp" alt="Webots desktop development view of the articulated snake model" loading="lazy"/><figcaption><span>02 / WEBOTS</span><strong>Simulation environment during development</strong></figcaption></figure><figure class="gallery-item"><img src="assets/images/planning-sketch.webp" alt="Hand-drawn early electronics and segmented robot layout from the team notebook" loading="lazy"/><figcaption><span>03 / EARLY PLANNING</span><strong>How the modular concept began</strong></figcaption></figure><figure class="gallery-item"><img src="assets/images/horn-fit.webp" alt="Physical black MG90S servo horn seated in a blue 3D-printed fit-check coupon" loading="lazy"/><figcaption><span>04 / FIT TEST</span><strong>Dialing in the servo-horn interface</strong></figcaption></figure></div>
         <div class="media-split"><div class="media-embed"><div class="media-placeholder" id="demo-video"><div class="video-play" aria-hidden="true">▶</div><strong>Physical demonstration video</strong><span>Team member: add an MP4 to assets/media/final-demo.mp4</span></div><video id="demo-player" controls preload="metadata" playsinline hidden aria-label="Snaky final physical demonstration"></video></div><div class="media-notes"><p class="kicker">VIDEO / PHYSICAL HARDWARE</p><h3>Physical hardware demonstration</h3><p>This recording documents the physical prototype, not a simulated trajectory. Use the framing tools to focus on the robot if the original phone recording has large areas of empty space.</p><div class="video-framing" id="demo-framing" hidden><label for="demo-zoom">Zoom <output id="demo-zoom-value">1.0×</output></label><input id="demo-zoom" type="range" min="1" max="2.5" step="0.05" value="1"/><label for="demo-shift">Vertical framing <output id="demo-shift-value">0%</output></label><input id="demo-shift" type="range" min="-35" max="35" step="1" value="0"/><button type="button" id="demo-fit">Show full frame</button><div class="media-links"><a href="#simulation">See the Webots recording slot ↓</a></div></div></div>
-        <div class="simulation-row" id="simulation"><div><p class="kicker">WEBOTS / SIMULATED MOTION</p><h3>Simulation project and model verification.</h3><p>The archived Webots world includes a modeled MG90S torque–speed response, articulated bodies, frictional wheel contact, and a PI heading controller. It uses an earlier V4-era CAD mesh rather than the final printed V12C yoke. The package can be run in Webots locally, while a recording can be played here.</p><p class="tiny">The development screenshot includes device-not-found warnings. Use validated batch runs and the supplied design-sweep data for quantitative evidence; this screenshot by itself does not prove a complete controller run.</p></div><div class="sim-slot" id="sim-video"><span>WEBOTS VIDEO SLOT</span><strong>Simulation playback</strong><small>Drop assets/media/webots-demo.mp4 here</small></div><video id="sim-player" controls preload="metadata" playsinline hidden aria-label="Recorded Webots simulation"></video></div>
+        </div><!-- /media-split -->
+        <div class="simulation-row" id="simulation">
+          <div>
+            <p class="kicker">WEBOTS / SIMULATED MOTION</p>
+            <h3>PI heading control versus open-loop motion.</h3>
+            <p>The Webots model represents articulated rigid-body motion, approximate MG90S actuator dynamics, and directional wheel friction. In the comparison recording, the blue robot runs PI heading feedback, while the red robot operates without feedback. The steering controller corrects the common gait offset to reduce drift.</p>
+            <p>These observations come from simulation, not tests on the physical robot. The Webots project uses an earlier V4-era joint mesh, rather than the final printed V12C yoke.</p>
+            <p class="tiny">Values shown in the recording describe individual simulated moments, not trial-averaged hardware results. Quantitative comparisons and assumptions are documented in the report and design-sweep data.</p>
+          </div>
+          <div class="sim-slot">
+            <div class="sim-placeholder" id="sim-video">
+              <span>WEBOTS / CONTROL COMPARISON</span>
+              <strong>Simulation playback</strong>
+              <small>Add assets/media/webots-demo.mp4 to display the recording.</small>
+            </div>
+            <video id="sim-player" controls muted playsinline preload="metadata" hidden
+                   aria-label="Webots simulation comparing PI heading feedback with open-loop motion"></video>
+          </div>
+        </div>
       </div>
     </section>
 
