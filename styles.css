@@ -28,25 +28,54 @@
   position: relative;
 }
 
-.hero-video-window video {
-  width: 100%;
-  height: 100%;
-  display: block;
 
-  /* Fill the card while keeping the robot visible */
-  object-fit: cover;
-  object-position: center bottom;
+/* Homepage physical hardware video — corrected sizing */
+
+.hero {
+  min-height: 0;
 }
 
+.hero-grid {
+  align-items: center;
+}
+
+.hero-visual.hero-video-card {
+  width: 100%;
+  max-width: 650px;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: auto;
+  align-self: center;
+  overflow: hidden;
+}
+
+.hero-video-window {
+  position: relative;
+  width: 100%;
+  height: 330px;
+  overflow: hidden;
+  background: #071518;
+}
+
+.hero-video-window video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 80%;
+}
+
+/* Tablet */
 @media (max-width: 800px) {
   .hero-video-window {
-    height: 320px;
+    height: 300px;
   }
 }
 
+/* Phone */
 @media (max-width: 540px) {
   .hero-video-window {
-    height: 250px;
+    height: 240px;
   }
 }
 
