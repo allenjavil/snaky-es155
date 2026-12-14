@@ -37,18 +37,21 @@
 .hero-video-window {
   position: relative;
   width: 100%;
-  height: 420px;
+  height: 460px;
   overflow: hidden;
   background: #071518;
 }
+
 
 .hero-video-window video {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 80%;
+  object-fit: contain;
+  object-position: center;
+  background: #071518;
 }
+
 
 /* Tablet */
 @media (max-width: 800px) {
