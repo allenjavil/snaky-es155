@@ -16,21 +16,6 @@
 
 /* Homepage physical hardware video */
 
-.hero-video-card {
-  overflow: hidden;
-}
-
-.hero-video-window {
-  width: 100%;
-  height: 450px;
-  overflow: hidden;
-  background: #071518;
-  position: relative;
-}
-
-
-/* Homepage physical hardware video — corrected sizing */
-
 .hero {
   min-height: 0;
 }
@@ -42,8 +27,8 @@
 .hero-visual.hero-video-card {
   width: 100%;
   max-width: 650px;
-  height: auto;
   min-height: 0;
+  height: auto;
   aspect-ratio: auto;
   align-self: center;
   overflow: hidden;
@@ -52,7 +37,7 @@
 .hero-video-window {
   position: relative;
   width: 100%;
-  height: 350px;
+  height: 420px;
   overflow: hidden;
   background: #071518;
 }
@@ -68,16 +53,17 @@
 /* Tablet */
 @media (max-width: 800px) {
   .hero-video-window {
-    height: 350px;
+    height: 360px;
   }
 }
 
 /* Phone */
 @media (max-width: 540px) {
   .hero-video-window {
-    height: 240px;
+    height: 280px;
   }
 }
+
 
 
 /* Gait playground with animated visualization */
