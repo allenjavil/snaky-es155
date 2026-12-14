@@ -20,31 +20,102 @@
     Object.assign(state, { amp:30, freq:0.5, offset:0 });
     for (const [key,val] of Object.entries(state)) { inputs[key].value = val; document.querySelector(`#${key}-value`).textContent = `${val}${key === 'freq' ? ' Hz' : '°'}`; }
   });
+
+  
   function renderWave(t) {
-    if (!body) return;
-    // This is a 2D joint-angle visualization. NOT a Webots physics model or an estimate of robot speed.
-    const n=8, spacing=66, phase=2*Math.PI*state.freq*t;
-    const points=[[72,195]];
-    let angle=-(state.offset*0.6)*Math.PI/180;
-    for(let i=0;i<n-1;i++) {
-      const joint = (state.amp*Math.sin(phase-i*Math.PI/3.5)+state.offset)*Math.PI/180;
-      angle += joint*0.34;
-      const prev=points.at(-1);
-      points.push([prev[0]+spacing*Math.cos(angle),prev[1]+spacing*Math.sin(angle)]);
+    if (!body || !glow || !trail || !joints) return;
+
+    // Match the five-joint Webots configuration.
+    const nJoints = 5;
+    const nLinks = nJoints + 1;
+
+    // One complete spatial wave along the articulated body.
+    const delta = (2 * Math.PI) / (nJoints - 1);
+    const omega = 2 * Math.PI * state.freq;
+
+    const degToRad = Math.PI / 180;
+    const linkLength = 70;
+
+    // Start the first link pointing to the right.
+    let heading = 0;
+    let x = 0;
+    let y = 0;
+
+    const points = [[x, y]];
+
+    for (let link = 0; link < nLinks; link++) {
+
+      // Each joint changes the orientation of the next link.
+      if (link > 0) {
+        const i = link - 1;
+
+        const jointAngleDeg =
+          state.amp * Math.sin(omega * t - i * delta)
+          + state.offset;
+
+        heading += jointAngleDeg * degToRad;
+      }
+
+      x += linkLength * Math.cos(heading);
+      y += linkLength * Math.sin(heading);
+
+      points.push([x, y]);
     }
-    // Scale and center the chain into the viewport, keeping its articulation readable.
-    const xs=points.map(p=>p[0]), ys=points.map(p=>p[1]);
-    const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
-    const scale=Math.min(1.05,530/(Math.max(...xs)-Math.min(...xs)+1),290/(Math.max(...ys)-Math.min(...ys)+1));
-    const p=points.map(([x,y])=>[(x-cx)*scale+300,(y-cy)*scale+193]);
-    const d=p.map(([x,y],i)=>`${i?'L':'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
-    body.setAttribute('d',d);glow.setAttribute('d',d);
-    trail.setAttribute('d',`M 30 195 L 570 195`);
-    joints.replaceChildren(...p.map(([x,y],i)=>{
-      const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
-      c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',i===0?10:7);c.setAttribute('fill',i===0?'#d9f6c6':'#0d2929');c.setAttribute('stroke','#b9e9a2');c.setAttribute('stroke-width','3');return c;
-    }));
+
+    // Center and fit the articulated chain in the SVG.
+    const xs = points.map(p => p[0]);
+    const ys = points.map(p => p[1]);
+
+    const centerX = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const centerY = (Math.min(...ys) + Math.max(...ys)) / 2;
+
+    const width = Math.max(...xs) - Math.min(...xs);
+    const height = Math.max(...ys) - Math.min(...ys);
+
+    const scale = Math.min(
+      1.2,
+      520 / Math.max(width, 1),
+      280 / Math.max(height, 1)
+    );
+
+    const displayed = points.map(([px, py]) => [
+      (px - centerX) * scale + 300,
+      (py - centerY) * scale + 195
+    ]);
+
+    const path = displayed
+      .map(([px, py], i) =>
+        `${i === 0 ? "M" : "L"} ${px.toFixed(2)} ${py.toFixed(2)}`
+      )
+      .join(" ");
+
+    body.setAttribute("d", path);
+    glow.setAttribute("d", path);
+
+    trail.setAttribute("d", "M 30 195 L 570 195");
+
+    joints.replaceChildren(
+      ...displayed.map(([px, py], i) => {
+        const circle = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "circle"
+        );
+
+        circle.setAttribute("cx", px);
+        circle.setAttribute("cy", py);
+        circle.setAttribute("r", i === 0 ? 9 : 6);
+        circle.setAttribute(
+          "fill",
+          i === 0 ? "#d9f6c6" : "#0d2929"
+        );
+        circle.setAttribute("stroke", "#b9e9a2");
+        circle.setAttribute("stroke-width", "3");
+
+        return circle;
+      })
+    );
   }
+
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduced) renderWave(0);
   else {
